@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gimnazija Bežigrad — Cultural Activities for Students</title>
+  <meta name="description" content="Cultural activities in Ljubljana for students — events, places, beginner-friendly resources and support for immigrant students." />
+
+  <style>
+    :root{
+      --accent:#0B6E4F; /* green-ish, calm */
+      --accent-2:#125eaa; /* secondary blue */
+      --bg:#f6f7fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+      --glass: rgba(255,255,255,0.7);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, var(--bg), #eef2f7 120%);
+      color:#0f1724;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+
+    .container{
+      width:100%;
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+
+    .logo{
+      width:56px;height:56px;border-radius:10px;
+      background:linear-gradient(135deg,var(--accent),var(--accent-2));
+      display:flex;align-items:center;justify-content:center;color:white;font-weight:700;
+      box-shadow:0 6px 18px rgba(11,110,79,0.18);
+      font-size:20px;
+    }
+
+    h1{margin:0;font-size:1.35rem}
+    p.lead{margin:4px 0 0;color:var(--muted);font-size:0.95rem}
+
+    .controls{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      margin-top:14px;
+      flex-wrap:wrap;
+    }
+
+    .search{
+      display:flex;gap:8px;align-items:center;
+      background:var(--card);padding:8px;border-radius:12px;box-shadow:0 4px 18px rgba(2,6,23,0.06);
+      border:1px solid rgba(15,23,36,0.04);
+    }
+
+    .search input{
+      border:0;outline:0;background:transparent;font-size:0.95rem;width:260px;
+    }
+
+    .lang-switch{
+      display:flex;
+      gap:6px;
+      background:var(--card);
+      padding:6px;border-radius:10px;
+      border:1px solid rgba(15,23,36,0.04);
+    }
+
+    .lang-switch button{
+      background:transparent;border:0;padding:6px 10px;border-radius:8px;cursor:pointer;font-weight:600;
+    }
+
+    .lang-switch button.active{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:white;
+      box-shadow:0 6px 16px rgba(18,94,170,0.14);
+    }
+
+    main{margin-top:20px}
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(1,1fr);
+      gap:14px;
+      margin-top:18px;
+    }
+
+    @media(min-width:700px){ .grid{ grid-template-columns:repeat(2,1fr);} }
+    @media(min-width:1000px){ .grid{ grid-template-columns:repeat(3,1fr);} }
+
+    .card{
+      background:var(--card);
+      border-radius:12px;
+      padding:14px;
+      box-shadow:0 10px 30px rgba(2,6,23,0.05);
+      border:1px solid rgba(15,23,36,0.04);
+      display:flex;flex-direction:column;gap:8px;
+    }
+
+    .card h3{margin:0;font-size:1.05rem}
+    .card p{margin:0;color:var(--muted);font-size:0.92rem}
+    .meta{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+    .btn{
+      background:var(--accent);
+      color:white;padding:8px 12px;border-radius:10px;border:0;cursor:pointer;font-weight:600;
+      box-shadow:0 8px 18px rgba(11,110,79,0.12);
+    }
+
+    .chip{background:#f1f5f9;padding:6px 10px;border-radius:999px;font-size:0.85rem;color:#334155}
+
+    .map-card{
+      margin-top:18px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.85));
+      border-radius:12px;padding:14px;border:1px solid rgba(15,23,36,0.04);
+      box-shadow:0 10px 30px rgba(2,6,23,0.04);
+    }
+
+    footer{margin-top:26px;color:var(--muted);font-size:0.9rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+
+    /* small helpers */
+    .hidden{display:none}
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div class="brand" aria-hidden="false">
+        <div class="logo">GB</div>
+        <div>
+          <h1 id="title">Cultural Activities — Gimnazija Bežigrad</h1>
+          <p class="lead" id="subtitle">Events, places and beginner-friendly resources in Ljubljana for immigrant students.</p>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px;">
+        <div class="lang-switch" role="tablist" aria-label="Language switch">
+          <button id="lang-en" class="active" aria-selected="true" role="tab">EN</button>
+          <button id="lang-si" role="tab">SI</button>
+        </div>
+        <div style="font-size:0.85rem;color:var(--muted)">For students of Gimnazija Bezigrad</div>
+      </div>
+    </header>
+
+    <div class="controls" aria-hidden="false">
+      <div class="search" role="search" aria-label="Search activities">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M21 21l-4.35-4.35" stroke="#94a3b8" stroke-width="2" stroke-linecap="round"></path>
+          <circle cx="11" cy="11" r="6" stroke="#94a3b8" stroke-width="2"></circle>
+        </svg>
+        <input id="search" type="search" placeholder="Search by place, type or keyword" aria-label="Search activities">
+      </div>
+
+      <div class="chip" id="filter-chip">Activities and Events • Ljubljana</div>
+    </div>
+
+    <main>
+      <section id="grid" class="grid" aria-live="polite">
+        <!-- Cards are injected by JavaScript -->
+      </section>
+
+      <div class="map-card" aria-hidden="false">
+        <h3 id="map-title">Map & practical info</h3>
+        <p class="muted" id="map-desc">Click on an activity card for details.</p>
+        <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d55001.11448837946!2d14.526345765596151!3d46.06189797667769!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2ssi!4v1765278489601!5m2!1sen!2ssi" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <!-- Example iframe you can uncomment and replace the src with an actual map if you publish online:
+        <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=14.5,46.03,14.52,46.05" style="width:100%;height:300px;border:0;border-radius:8px;margin-top:10px"></iframe>
+        -->
+      </div>
+    </main>
+
+    <footer>
+      <div>Made for students of <strong>Gimnazija Bežigrad</strong> — adapt, learn & connect</div>
+      <div class="muted">Tip: translate or expand items in the code for more languages</div>
+    </footer>
+  </div>
+
+  <script>
+    /* ====== Data: edit this list to add or update activities ====== */
+    const activities = [
+      {
+        id:1,
+        title_en: "Museum of Contemporary Art (MG+MSUM)",
+        title_si: "Moderna galerija (MG+MSUM)",
+        short_en: "Youth-friendly exhibitions & hands-on weekend workshops.",
+        short_si: "Razstave, delavnice za mlade ob koncih tedna.",
+        place: "Metelkova / Center",
+        tags: ["museum","workshops","art"],
+        info: "Many exhibitions are visual and approachable. Ask at the desk for student discounts and language help."
+      },
+      {
+        id:2,
+        title_en: "Kino Šiška",
+        title_si: "Kino Šiška",
+        short_en: "Live music, urban culture and creative classes.",
+        short_si: "Koncerti, urbana kultura, ustvarjalne delavnice.",
+        place: "Šiška",
+        tags: ["music","events"],
+        info: "Check their calendar for youth concerts and daytime workshops."
+      },
+      {
+        id:3,
+        title_en: "City Library — Youth Branch",
+        title_si: "Mestna knjižnica — mladinski oddelek",
+        short_en: "Books in many languages, free study spaces, events for newcomers.",
+        short_si: "Knjige v več jezikih, brezplačne učne prostore in dogodki za priseljence.",
+        place: "Various branches",
+        tags: ["library","study","free"],
+        info: "Register for a library card — it's free and gives access to language materials."
+      },
+      {
+        id:4,
+        title_en: "Slovene Youth Theatre",
+        title_si: "Slovensko mladinsko gledališče",
+        short_en: "Accessible theatre plays; sometimes simplified or subtitled shows.",
+        short_si: "Dostopne predstave, včasih s podnapisi ali poenostavljeno jezikovno izvedbo.",
+        place: "Center",
+        tags: ["theatre","performance"],
+        info: "Great place to practice listening skills and meet peers. Ask about student tickets."
+      },
+      {
+        id:5,
+        title_en: "Metelkova Art & Music Scene",
+        title_si: "Metelkova — umetnost in glasba",
+        short_en: "Alternative galleries, street art, multicultural events and live music.",
+        short_si: "Alternativne galerije, ulična umetnost, večkulturni dogodki.",
+        place: "Metelkova",
+        tags: ["music","art","community"],
+        info: "Metelkova is a creative hub — explore in daytime and with friends."
+      }
+    ];
+
+    /* ====== Render logic ====== */
+    const grid = document.getElementById('grid');
+    const search = document.getElementById('search');
+    const filterChip = document.getElementById('filter-chip');
+
+    let currentLang = 'en';
+
+    function renderList(filterText = '') {
+      grid.innerHTML = '';
+      const q = filterText.trim().toLowerCase();
+
+      const shown = activities.filter(a => {
+        const fields = [a.title_en, a.title_si, a.short_en, a.short_si, a.place, (a.tags||[]).join(' ')].join(' ').toLowerCase();
+        return fields.includes(q);
+      });
+
+      if(shown.length === 0){
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:18px;background:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.04)">No activities found. Try different keywords like "music", "library", or "workshop".</div>';
+        return;
+      }
+
+      shown.forEach(a => {
+        const title = currentLang === 'si' ? a.title_si : a.title_en;
+        const short = currentLang === 'si' ? a.short_si : a.short_en;
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.setAttribute('tabindex','0');
+        card.innerHTML = `
+          <h3>${escapeHtml(title)}</h3>
+          <p class="muted">${escapeHtml(short)}</p>
+          <p style="font-size:0.9rem;margin-top:8px"><strong>Place:</strong> ${escapeHtml(a.place)}</p>
+          <div class="meta">
+            <div class="muted">${(a.tags||[]).map(t=>'<span style="margin-right:6px">#'+t+'</span>').join('')}</div>
+            <div style="display:flex;gap:8px">
+              <button class="btn" data-id="${a.id}">${currentLang==='si'?'Več':'More'}</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // attach click events
+      document.querySelectorAll('.btn').forEach(b=>{
+        b.addEventListener('click', e=>{
+          const id = +e.currentTarget.dataset.id;
+          openDetails(id);
+        });
+      });
+    }
+
+    function openDetails(id){
+      const item = activities.find(a=>a.id===id);
+      if(!item) return;
+      const title = currentLang === 'si' ? item.title_si : item.title_en;
+      const short = currentLang === 'si' ? item.short_si : item.short_en;
+      const info = item.info || '';
+      // simple modal using alert for minimalism (replace with custom modal if you want)
+      const text = `${title}\n\n${short}\n\nPlace: ${item.place}\n\nInfo: ${info}`;
+      alert(text);
+    }
+
+    // simple HTML escaping
+    function escapeHtml(str){
+      return String(str).replace(/[&<>"']/g, s => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
+    }
+
+    // search
+    search.addEventListener('input', ()=> {
+      renderList(search.value);
+      filterChip.textContent = (search.value.trim() || 'Activities and Events') + ' • Ljubljana';
+    });
+
+    // language switch
+    document.getElementById('lang-en').addEventListener('click', ()=>{
+      currentLang = 'en';
+      document.getElementById('lang-en').classList.add('active');
+      document.getElementById('lang-si').classList.remove('active');
+      translateUI();
+      renderList(search.value);
+    });
+    document.getElementById('lang-si').addEventListener('click', ()=>{
+      currentLang = 'si';
+      document.getElementById('lang-si').classList.add('active');
+      document.getElementById('lang-en').classList.remove('active');
+      translateUI();
+      renderList(search.value);
+    });
+
+    function translateUI(){
+      // small UI translations
+      const title = document.getElementById('title');
+      const subtitle = document.getElementById('subtitle');
+      const mapTitle = document.getElementById('map-title');
+      const mapDesc = document.getElementById('map-desc');
+
+      if(currentLang === 'si'){
+        title.textContent = 'Kultura v Ljubljani — Gimnazija Bežigrad';
+        subtitle.textContent = 'Dogodki, lokacije in viri za mlade priseljence.';
+        mapTitle.textContent = 'Zemljevid in praktične informacije';
+        mapDesc.textContent = 'Kliknite na kartico dogodka za več informacij. To mesto nadomestite z vdelanim zemljevidom (Google/OpenStreetMap).';
+        search.placeholder = 'Išči po mestu, vrsti ali ključni besedi';
+        document.querySelectorAll('.btn').forEach(b=>b.textContent='Več');
+      } else {
+        title.textContent = 'Cultural Activities — Gimnazija Bežigrad';
+        subtitle.textContent = 'Events, places and resources for immigrant students.';
+        mapTitle.textContent = 'Map & practical info';
+        mapDesc.textContent = 'Click on an activity card for details. You can replace this placeholder with an embedded map (Google Maps / OpenStreetMap).';
+        search.placeholder = 'Search by place, type or keyword';
+        document.querySelectorAll('.btn').forEach(b=>b.textContent='More');
+      }
+    }
+
+    // initialize
+    translateUI();
+    renderList();
+
+    /* ====== Tips for extending ======
+      - Replace alert() with a styled modal for nicer details.
+      - Integrate an actual map iframe or use leaflet + OpenStreetMap.
+      - Add an 'Add event' form and persist to a backend or Google Sheets.
+      - Add more languages by expanding each item with title_xx / short_xx fields.
+      - For production, sanitize inputs and avoid using alert() for UX.
+    ======================================================= */
+  </script>
+</body>
+</html>
